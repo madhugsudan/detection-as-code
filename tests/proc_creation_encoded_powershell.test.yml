@@ -1,0 +1,8 @@
+# Samples this rule must / must not fire on (paths relative to datasets/).
+rule: rules/windows/proc_creation_encoded_powershell.yml
+must_match:
+  - EVTX-ATTACK-SAMPLES/Credential Access/discovery_sysmon_1_iis_pwd_and_config_discovery_appcmd.evtx
+must_not_match:
+  # Contains PowerShell remoting but no encoded command
+  - EVTX-ATTACK-SAMPLES/Lateral Movement/LM_PowershellRemoting_sysmon_1_wsmprovhost.evtx
+  - benign/TODO_benign_baseline.evtx

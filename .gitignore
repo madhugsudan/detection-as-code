@@ -1,0 +1,8 @@
+datasets/*
+!datasets/README.md
+out/
+__pycache__/
+*.pyc
+.venv/
+bin/
+.DS_Store

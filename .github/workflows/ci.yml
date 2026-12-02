@@ -1,0 +1,77 @@
+name: detection-ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python tools
+        run: |
+          pip install -r requirements.txt
+          sigma plugin install splunk
+
+      - name: Validate Sigma rules
+        run: sigma check rules/
+
+      - name: Install Chainsaw
+        run: ./tools/install_chainsaw.sh
+
+      - name: Fetch attack datasets
+        run: ./tools/fetch_datasets.sh
+
+      - name: Run detection tests
+        run: python tools/run_tests.py
+
+      - name: Convert rules to Splunk queries
+        run: |
+          mkdir -p out/queries
+          sigma convert -t splunk -p splunk_windows rules/ > out/queries/splunk.spl
+
+      # The Elasticsearch plugin lags behind new pySigma releases; when it is
+      # incompatible this step is skipped instead of failing the build.
+      - name: Convert rules to Elastic queries (optional)
+        continue-on-error: true
+        run: |
+          sigma plugin install elasticsearch
+          sigma convert -t lucene -p ecs_windows rules/ > out/queries/elastic.lucene
+
+      - name: Build coverage
+        run: python tools/coverage.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: detection-outputs
+          path: |
+            out/queries/
+            coverage/navigator_layer.json
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: docs/
+
+  pages:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

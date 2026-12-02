@@ -1,0 +1,20 @@
+title: Windows Security Event Log Cleared
+id: 5b2d9e7c-1f4a-4c6b-8e3d-9a0f1b2c3d41
+status: experimental
+description: Detects clearing of the Security event log (Event ID 1102), often done by attackers to hide their activity.
+author: madhugsudan
+date: 2026-12-03
+tags:
+  - attack.defense-impairment
+  - attack.t1685.005
+logsource:
+  product: windows
+  definition: Security channel; event 1102 is written by the Eventlog provider, so match it explicitly
+detection:
+  selection:
+    Provider_Name: Microsoft-Windows-Eventlog
+    EventID: 1102
+  condition: selection
+falsepositives:
+  - Administrators clearing logs during maintenance (should be rare and documented)
+level: high

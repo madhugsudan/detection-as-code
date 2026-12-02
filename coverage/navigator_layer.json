@@ -1,0 +1,46 @@
+{
+  "name": "Detection-as-Code coverage",
+  "versions": {
+    "layer": "4.5",
+    "navigator": "5.1.0",
+    "attack": "20"
+  },
+  "domain": "enterprise-attack",
+  "description": "3 rules covering 4 techniques",
+  "techniques": [
+    {
+      "techniqueID": "T1003.001",
+      "score": 3,
+      "comment": "LSASS Memory Access for Credential Dumping",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1027",
+      "score": 3,
+      "comment": "Encoded PowerShell Command Line",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 3,
+      "comment": "Encoded PowerShell Command Line",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1685.005",
+      "score": 3,
+      "comment": "Windows Security Event Log Cleared",
+      "enabled": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fde68a",
+      "#f97316",
+      "#b91c1c"
+    ],
+    "minValue": 1,
+    "maxValue": 4
+  },
+  "showTacticRowBackground": true
+}

@@ -1,0 +1,2 @@
+pyyaml>=6.0
+sigma-cli>=1.0

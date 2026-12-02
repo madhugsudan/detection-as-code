@@ -1,0 +1,7 @@
+rule: rules/windows/security_log_cleared.yml
+must_match:
+  - EVTX-ATTACK-SAMPLES/Defense Evasion/DE_1102_security_log_cleared.evtx
+must_not_match:
+  # System log cleared (event 104) is a different event and should not fire this rule
+  - EVTX-ATTACK-SAMPLES/Defense Evasion/DE_104_system_log_cleared.evtx
+  - benign/TODO_benign_baseline.evtx
