@@ -1,0 +1,9 @@
+rule: rules/windows/proc_creation_schtasks_create.yml
+must_match:
+  - EVTX-ATTACK-SAMPLES/Privilege Escalation/sysmon_1_11_exec_as_system_via_schedtask.evtx
+  - EVTX-ATTACK-SAMPLES/Execution/exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.evtx
+  - EVTX-ATTACK-SAMPLES/AutomatedTestingTools/Malware/rundll32_cmd_schtask.evtx
+must_not_match:
+  # Process creation events without schtasks /create
+  - EVTX-ATTACK-SAMPLES/Lateral Movement/LM_PowershellRemoting_sysmon_1_wsmprovhost.evtx
+  - benign/TODO_benign_baseline.evtx

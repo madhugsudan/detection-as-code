@@ -1,0 +1,27 @@
+title: Registry Run Key Persistence
+id: 4f8a2d6c-1b3e-4a9f-8c7d-5e6f7a8b9c01
+status: experimental
+description: Detects a value being written to a Run or RunOnce key, which makes a program start automatically at logon.
+author: madhugsudan
+date: 2026-12-03
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1547.001
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    TargetObject|contains:
+      - '\Software\Microsoft\Windows\CurrentVersion\Run\'
+      - '\Software\Microsoft\Windows\CurrentVersion\RunOnce\'
+      - '\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Run\'
+  filter_legit:
+    Image|endswith:
+      - '\msiexec.exe'
+      - '\OneDriveSetup.exe'
+  condition: selection and not filter_legit
+falsepositives:
+  - Legitimate software adding itself to startup
+level: medium

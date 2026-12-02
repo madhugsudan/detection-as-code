@@ -1,0 +1,39 @@
+title: Suspicious Service Installed
+id: 2c6e9a1f-7d4b-4e3a-9b8c-1d2e3f4a5b61
+status: experimental
+description: Detects a new service (System event 7045) whose binary path launches a shell, script host, or a file in a user-writable folder, as seen with PsExec-style lateral movement and privilege escalation.
+author: madhugsudan
+date: 2026-12-03
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.execution
+  - attack.t1543.003
+  - attack.t1569.002
+logsource:
+  product: windows
+  definition: System channel; event 7045 is written by the Service Control Manager provider, so match it explicitly
+detection:
+  selection:
+    Provider_Name: Service Control Manager
+    EventID: 7045
+  selection_path:
+    ImagePath|contains:
+      - 'cmd.exe'
+      - 'cmd /c'
+      - '%COMSPEC%'
+      - 'powershell'
+      - 'mshta'
+      - 'rundll32'
+      - '\\127.0.0.1\'
+      - '\\localhost\'
+      - '\AppData\'
+      - '\Temp\'
+      - '\Users\Public\'
+      - 'ADMIN$'
+  condition: selection and selection_path
+# Known gap: a service whose path is an ordinary-looking binary (e.g. a remote
+# service running calc.exe, seen in the lateral movement samples) is not flagged.
+falsepositives:
+  - Some management agents install services from temp folders during setup
+level: high

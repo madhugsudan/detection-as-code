@@ -1,0 +1,21 @@
+title: Member Added to Local Administrators Group
+id: 8b3d5f7a-9c1e-4b2d-a6f8-3e4d5c6b7a81
+status: experimental
+description: Detects an account being added to the built-in Administrators group (event 4732, SID S-1-5-32-544), a common privilege escalation and persistence step.
+author: madhugsudan
+date: 2026-12-03
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098.007
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4732
+    TargetSid: 'S-1-5-32-544'
+  condition: selection
+falsepositives:
+  - Planned admin changes by the IT team (check against change tickets)
+level: high

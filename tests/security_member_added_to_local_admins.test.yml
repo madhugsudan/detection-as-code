@@ -1,0 +1,7 @@
+rule: rules/windows/security_member_added_to_local_admins.yml
+must_match:
+  - EVTX-ATTACK-SAMPLES/Persistence/Network_Service_Guest_added_to_admins_4732.evtx
+must_not_match:
+  # Domain admin group enumeration (4661), not a membership change
+  - EVTX-ATTACK-SAMPLES/Discovery/dicovery_4661_net_group_domain_admins_target.evtx
+  - benign/TODO_benign_baseline.evtx

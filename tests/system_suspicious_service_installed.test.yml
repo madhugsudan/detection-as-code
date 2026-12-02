@@ -1,0 +1,8 @@
+rule: rules/windows/system_suspicious_service_installed.yml
+must_match:
+  - EVTX-ATTACK-SAMPLES/Lateral Movement/LM_Remote_Service02_7045.evtx
+  - EVTX-ATTACK-SAMPLES/Privilege Escalation/System_7045_namedpipe_privesc.evtx
+must_not_match:
+  # Security-log activity with no service installs
+  - EVTX-ATTACK-SAMPLES/Defense Evasion/DE_1102_security_log_cleared.evtx
+  - benign/TODO_benign_baseline.evtx

@@ -12,11 +12,15 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-a
 th{background:var(--head)}code{font-size:13px}
 </style></head><body><main>
 <h1>Detection Coverage</h1>
-<div class="stats"><div><b>3</b>rules</div><div><b>4</b>ATT&amp;CK techniques</div>
-<div><b>4</b>tactics</div></div>
+<div class="stats"><div><b>7</b>rules</div><div><b>9</b>ATT&amp;CK techniques</div>
+<div><b>6</b>tactics</div></div>
 <div class="wrap"><table><thead><tr><th>Rule</th><th>Level</th><th>Techniques</th><th>Tactics</th><th>File</th></tr></thead>
 <tbody><tr><td>LSASS Memory Access for Credential Dumping</td><td>high</td><td>T1003.001</td><td>credential-access</td><td><code>rules/windows/proc_access_lsass_credential_dump.yml</code></td></tr>
 <tr><td>Encoded PowerShell Command Line</td><td>high</td><td>T1059.001, T1027</td><td>execution, stealth</td><td><code>rules/windows/proc_creation_encoded_powershell.yml</code></td></tr>
-<tr><td>Windows Security Event Log Cleared</td><td>high</td><td>T1685.005</td><td>defense-impairment</td><td><code>rules/windows/security_log_cleared.yml</code></td></tr></tbody></table></div>
+<tr><td>Scheduled Task Created via schtasks.exe</td><td>medium</td><td>T1053.005</td><td>execution, persistence, privilege-escalation</td><td><code>rules/windows/proc_creation_schtasks_create.yml</code></td></tr>
+<tr><td>Registry Run Key Persistence</td><td>medium</td><td>T1547.001</td><td>persistence, privilege-escalation</td><td><code>rules/windows/registry_set_run_key_persistence.yml</code></td></tr>
+<tr><td>Windows Security Event Log Cleared</td><td>high</td><td>T1685.005</td><td>defense-impairment</td><td><code>rules/windows/security_log_cleared.yml</code></td></tr>
+<tr><td>Member Added to Local Administrators Group</td><td>high</td><td>T1098.007</td><td>persistence, privilege-escalation</td><td><code>rules/windows/security_member_added_to_local_admins.yml</code></td></tr>
+<tr><td>Suspicious Service Installed</td><td>high</td><td>T1543.003, T1569.002</td><td>persistence, privilege-escalation, execution</td><td><code>rules/windows/system_suspicious_service_installed.yml</code></td></tr></tbody></table></div>
 <p style="color:var(--muted)">Heatmap: load <code>coverage/navigator_layer.json</code> in MITRE ATT&amp;CK Navigator.</p>
 </main></body></html>

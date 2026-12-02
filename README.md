@@ -45,6 +45,10 @@ python triage/triage.py --logs "datasets/EVTX-ATTACK-SAMPLES/Credential Access" 
 | Encoded PowerShell Command Line | T1059.001, T1027 | high |
 | LSASS Memory Access for Credential Dumping | T1003.001 | high |
 | Windows Security Event Log Cleared | T1685.005 | high |
+| Scheduled Task Created via schtasks.exe | T1053.005 | medium |
+| Registry Run Key Persistence | T1547.001 | medium |
+| Suspicious Service Installed | T1543.003, T1569.002 | high |
+| Member Added to Local Administrators Group | T1098.007 | high |
 
 ## Results
 _Fill in as you go: number of rules, techniques covered, false positives found and tuned, screenshot of the Navigator heatmap._

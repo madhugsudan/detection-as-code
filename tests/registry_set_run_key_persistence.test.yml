@@ -1,0 +1,8 @@
+rule: rules/windows/registry_set_run_key_persistence.yml
+must_match:
+  - EVTX-ATTACK-SAMPLES/Persistence/evasion_persis_hidden_run_keyvalue_sysmon_13.evtx
+  - EVTX-ATTACK-SAMPLES/AutomatedTestingTools/Malware/sideloading_injection_persistence_run_key.evtx
+must_not_match:
+  # Sysmon 13 registry writes to non-Run keys (PowerShell execution policy)
+  - EVTX-ATTACK-SAMPLES/Defense Evasion/de_powershell_execpolicy_changed_sysmon_13.evtx
+  - benign/TODO_benign_baseline.evtx

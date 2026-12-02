@@ -6,7 +6,7 @@
     "attack": "20"
   },
   "domain": "enterprise-attack",
-  "description": "3 rules covering 4 techniques",
+  "description": "7 rules covering 9 techniques",
   "techniques": [
     {
       "techniqueID": "T1003.001",
@@ -21,9 +21,39 @@
       "enabled": true
     },
     {
+      "techniqueID": "T1053.005",
+      "score": 2,
+      "comment": "Scheduled Task Created via schtasks.exe",
+      "enabled": true
+    },
+    {
       "techniqueID": "T1059.001",
       "score": 3,
       "comment": "Encoded PowerShell Command Line",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1098.007",
+      "score": 3,
+      "comment": "Member Added to Local Administrators Group",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1543.003",
+      "score": 3,
+      "comment": "Suspicious Service Installed",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 2,
+      "comment": "Registry Run Key Persistence",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1569.002",
+      "score": 3,
+      "comment": "Suspicious Service Installed",
       "enabled": true
     },
     {
